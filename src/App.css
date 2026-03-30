@@ -1,0 +1,432 @@
+/* src/App.css — Estilo completo do tutorial CRUD */
+
+/* ── Google Fonts ──────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;700;800&display=swap');
+
+/* ── Variáveis de Design ────────────────────────────────────────────── */
+:root {
+  --bg:         #0f1117;
+  --bg-card:    #161b27;
+  --bg-input:   #1e2536;
+  --border:     #2a3347;
+  --border-h:   #3d5080;
+  --text:       #e2e8f0;
+  --text-muted: #7a8aa0;
+  --primary:    #4f9eff;
+  --primary-d:  #2c7be5;
+  --green:      #34d399;
+  --yellow:     #fbbf24;
+  --red:        #f87171;
+  --radius:     12px;
+  --shadow:     0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App Layout ──────────────────────────────────────────────────────── */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon { font-size: 2rem; }
+
+.logo h1 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.logo p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-top: 2px;
+}
+
+/* ── Main ────────────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  padding: 2.5rem 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Menu Principal ──────────────────────────────────────────────────── */
+.menu-container { text-align: center; }
+
+.menu-titulo { margin-bottom: 2.5rem; }
+
+.menu-titulo h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.menu-titulo p { color: var(--text-muted); font-size: 1rem; }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 560px) {
+  .menu-grid { grid-template-columns: 1fr; }
+}
+
+.menu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  font-family: 'Syne', sans-serif;
+  color: var(--text);
+  text-align: center;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 32px rgba(79,158,255,0.15);
+}
+
+.menu-card__icon  { font-size: 2.5rem; }
+.menu-card__label { font-size: 1.2rem; font-weight: 700; }
+.menu-card__desc  { font-size: 0.82rem; color: var(--text-muted); }
+
+/* Cores por tipo de operação */
+.menu-card--consultar:hover { border-color: var(--primary); }
+.menu-card--inserir:hover   { border-color: var(--green);   }
+.menu-card--alterar:hover   { border-color: var(--yellow);  }
+.menu-card--apagar:hover    { border-color: var(--red);     }
+
+/* ── Botão Voltar ────────────────────────────────────────────────────── */
+.btn-voltar {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.2s;
+}
+.btn-voltar:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ── Tela ────────────────────────────────────────────────────────────── */
+.tela-container { animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.tela {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.tela-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tela-header h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.3rem; }
+.tela-header p  { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ── Botões ──────────────────────────────────────────────────────────── */
+.btn {
+  padding: 0.65rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary  { background: var(--primary);   color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-d); }
+
+.btn-secondary { background: var(--bg-input); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #ef4444; }
+
+.btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-ghost:hover:not(:disabled) { color: var(--text); border-color: var(--border-h); }
+
+/* ── Formulário ──────────────────────────────────────────────────────── */
+.formulario { display: flex; flex-direction: column; gap: 1.25rem; max-width: 480px; }
+
+.campo { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.campo label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+
+.campo input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Syne', sans-serif;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,158,255,0.12);
+}
+
+.campo input.input-erro { border-color: var(--red); }
+
+.msg-erro { color: var(--red); font-size: 0.78rem; }
+
+.form-acoes { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+/* ── Mensagens de status ─────────────────────────────────────────────── */
+.status-msg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.status-msg.loading { background: rgba(79,158,255,0.1);  color: var(--primary); }
+.status-msg.sucesso { background: rgba(52,211,153,0.1);  color: var(--green);   }
+.status-msg.erro    { background: rgba(248,113,113,0.1); color: var(--red);     }
+
+.btn-fechar-msg {
+  background: none; border: none; cursor: pointer;
+  color: inherit; font-size: 1rem; opacity: 0.6;
+}
+.btn-fechar-msg:hover { opacity: 1; }
+
+/* ── Busca ───────────────────────────────────────────────────────────── */
+.busca-container {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.input-busca {
+  flex: 1;
+  min-width: 200px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: 'Syne', sans-serif;
+  transition: border-color 0.2s;
+}
+
+.input-busca:focus { outline: none; border-color: var(--primary); }
+
+.busca-id-container { margin-bottom: 1.5rem; }
+.busca-id-container label { display: block; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.busca-id-row { display: flex; gap: 0.75rem; }
+
+.input-id {
+  width: 140px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Syne', sans-serif;
+  transition: border-color 0.2s;
+}
+
+.input-id:focus { outline: none; border-color: var(--primary); }
+
+/* ── Tabela ──────────────────────────────────────────────────────────── */
+.resultado-info {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 0.75rem;
+}
+
+.tabela-container { overflow-x: auto; }
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabela th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabela td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.tabela tr:last-child td { border-bottom: none; }
+
+.tabela tr:hover td { background: rgba(255,255,255,0.025); }
+
+.td-id     { font-family: 'IBM Plex Mono', monospace; color: var(--text-muted); font-size: 0.82rem; }
+.td-nome   { font-weight: 600; }
+.td-preco  { font-family: 'IBM Plex Mono', monospace; color: var(--green); }
+.td-estoque { font-family: 'IBM Plex Mono', monospace; }
+.sem-dados  { text-align: center; color: var(--text-muted); padding: 2rem !important; font-size: 0.9rem; }
+
+/* ── Badges ──────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-ok   { background: rgba(52,211,153,0.15);  color: var(--green);  }
+.badge-baixo{ background: rgba(251,191,36,0.15);  color: var(--yellow); }
+.badge-zero { background: rgba(248,113,113,0.15); color: var(--red);    }
+
+/* ── Card de exclusão ────────────────────────────────────────────────── */
+.produto-card-exclusao {
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.produto-card-exclusao__header {
+  background: rgba(248,113,113,0.1);
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--red);
+  border-bottom: 1px solid rgba(248,113,113,0.3);
+}
+
+.produto-card-exclusao__dados {
+  padding: 1.25rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 500px) {
+  .produto-card-exclusao__dados { grid-template-columns: 1fr; }
+}
+
+.dado-item { display: flex; flex-direction: column; gap: 0.2rem; }
+.dado-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+.dado-valor { font-size: 0.95rem; font-weight: 600; }
+
+.confirmacao-exclusao {
+  padding: 1rem;
+  background: rgba(248,113,113,0.06);
+  border-top: 1px solid rgba(248,113,113,0.2);
+}
+
+.confirmacao-exclusao p {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.9rem;
+}
+
+.produto-card-exclusao .form-acoes { padding: 0 1rem 1rem; }
+
+/* ── Produto ID badge ────────────────────────────────────────────────── */
+.produto-id-badge {
+  display: inline-block;
+  background: rgba(79,158,255,0.1);
+  border: 1px solid rgba(79,158,255,0.25);
+  color: var(--primary);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 1rem;
+}
+
+/* ── Alerta aviso ────────────────────────────────────────────────────── */
+.alerta-aviso {
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.25);
+  color: var(--yellow);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-h); }
